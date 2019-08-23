@@ -39,15 +39,13 @@ as well as `TESTNAME`:
 cat <<EOF > CMakeLists.txt
 cmake_minimum_required( VERSION 3.1)
 
-set( TESTNAME UnitKitTests)
-
-project( \${TESTNAME} C)
+project( UnitKitTests C)
 
 set( SOURCES
 mytest.m
 )
 
-add_library( \${TESTNAME} SHARED
+add_library( UnitKitTests SHARED
 \${SOURCES}
 )
 
@@ -72,7 +70,7 @@ find_library( UNITKIT_LIBRARY NAMES UnitKit)
 message( STATUS "TEST_LIBRARIES=\"\${TEST_LIBRARIES}\"")
 message( STATUS "UNITKIT_LIBRARY=\"\${UNITKIT_LIBRARY}\"")
 
-target_link_libraries( \${TESTNAME}
+target_link_libraries( UnitKitTests
    \${TEST_LIBRARIES}
    \${UNITKIT_LIBRARY}
 )
@@ -83,7 +81,6 @@ EOF
 ## Create a runner script
 
 Add a runner script in your test directory, where the unitkit tests reside:
-Change TESTNAME to the desired library name, which will be created:
 
 ```
 cat <<EOF > runner
@@ -94,11 +91,11 @@ TESTNAME="UnitKitTests"
 
 case "${MULLE_UNAME}" in
    linux)
-      LD_PRELOAD="${DEPENDENCY_DIR}/lib/libmulle-testallocator.so" ukrun "${TESTNAME}.so"
+      LD_PRELOAD="${DEPENDENCY_DIR}/lib/libmulle-testallocator.so" ukrun "UnitKitTests.so"
    ;;
 
    darwin)
-      DYLD_INSERT_LIBRARIES="${DEPENDENCY_DIR}/lib/libmulle-testallocator.dylib" ukrun "${TESTNAME}.dylib"
+      DYLD_INSERT_LIBRARIES="${DEPENDENCY_DIR}/lib/libmulle-testallocator.dylib" ukrun "UnitKitTests.dylib"
    ;;
 esac
 EOF
