@@ -67,8 +67,8 @@ target_link_libraries( EOAttributeRetainTest
    ${TEST_LIBRARIES}
    ${UNITKIT_LIBRARY}
 )
-```
 EOF
+```
 
 
 ## Create a runner script
