@@ -12,7 +12,12 @@ Add unitkit-fixes to the test project
 
 ```
 cd test
-mulle-sourcetree -N add --nodetype '${UNITKIT_FIXES_NODETYPE:-tar}' --marks 'no-all-load,no-header,no-import,no-link' --url '${UNITKIT_FIXES_URL:-https://github.com/mulle-objc-ports/unitkit-fixes/archive/${MULLE_BRANCH}.tar.gz}' --branch '${UNITKIT_FIXES_BRANCH:-latest}' 'unitkit-fixes'
+mulle-sourcetree -N add \
+   --nodetype '${UNITKIT_FIXES_NODETYPE:-tar}' \
+   --marks 'no-all-load,no-header,no-import,no-link' \
+   --url '${UNITKIT_FIXES_URL:-https://github.com/mulle-objc-ports/unitkit-fixes/archive/${MULLE_BRANCH}.tar.gz}' \
+   --branch '${UNITKIT_FIXES_BRANCH:-latest}' \
+   'unitkit-fixes'
 ```
 
 
