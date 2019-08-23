@@ -85,16 +85,16 @@ Add a runner script in your test directory, where the unitkit tests reside:
 cat <<EOF > runner
 #! /bin/sh
 
-MULLE_UNAME="${MULLE_UNAME:-`uname -s | tr A-Z a-z`}"
+MULLE_UNAME="\${MULLE_UNAME:-\`uname -s | tr A-Z a-z\`}"
 TESTNAME="UnitKitTests"
 
-case "${MULLE_UNAME}" in
+case "\${MULLE_UNAME}" in
    linux)
-      LD_PRELOAD="${DEPENDENCY_DIR}/lib/libmulle-testallocator.so" ukrun "UnitKitTests.so"
+      LD_PRELOAD="\${DEPENDENCY_DIR}/lib/libmulle-testallocator.so" ukrun "UnitKitTests.so"
    ;;
 
    darwin)
-      DYLD_INSERT_LIBRARIES="${DEPENDENCY_DIR}/lib/libmulle-testallocator.dylib" ukrun "UnitKitTests.dylib"
+      DYLD_INSERT_LIBRARIES="\${DEPENDENCY_DIR}/lib/libmulle-testallocator.dylib" ukrun "UnitKitTests.dylib"
    ;;
 esac
 EOF
