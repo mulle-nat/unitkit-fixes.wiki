@@ -26,46 +26,50 @@ Look in the project README for how to write UnitKit tests.
 
 ## Use cmake to build test library
 
-Create a `CMakeLists.txt` file to compile your UnitKit tests into a shared library:
+Create a `CMakeLists.txt` file to compile your UnitKit tests into a shared library and edit `SOURCES`
+as well as `TESTNAME`:
+
 
 ```
 cat <<EOF > CMakeLists.txt
 cmake_minimum_required( VERSION 3.1)
 
-project( mytest C)
+set( TESTNAME mytest)
+
+project( \${TESTNAME} C)
 
 set( SOURCES
 mytest.m
 )
 
-add_library( mytest SHARED
-${SOURCES}
+add_library( \${TESTNAME} SHARED
+\${SOURCES}
 )
 
-set( DEPENDENCY_DIR "$ENV{DEPENDENCY_DIR}")
-set( ADDICTION_DIR "$ENV{ADDICTION_DIR}")
+set( DEPENDENCY_DIR "\$ENV{DEPENDENCY_DIR}")
+set( ADDICTION_DIR "\$ENV{ADDICTION_DIR}")
 
 set( CMAKE_LIBRARY_PATH
-${DEPENDENCY_DIR}/lib
-${ADDICTION_DIR}/lib
-${CMAKE_LIBRARY_PATH}
+\${DEPENDENCY_DIR}/lib
+\${ADDICTION_DIR}/lib
+\${CMAKE_LIBRARY_PATH}
 )
 
 set( CMAKE_FRAMEWORK_PATH
-${DEPENDENCY_DIR}/Frameworks
-${ADDICTION_DIR}/Frameworks
-${CMAKE_FRAMEWORK_PATH}
+\${DEPENDENCY_DIR}/Frameworks
+\${ADDICTION_DIR}/Frameworks
+\${CMAKE_FRAMEWORK_PATH}
 )
 
 
 find_library( UNITKIT_LIBRARY NAMES UnitKit)
 
-message( STATUS "TEST_LIBRARIES=\"${TEST_LIBRARIES}\"")
-message( STATUS "UNITKIT_LIBRARY=\"${UNITKIT_LIBRARY}\"")
+message( STATUS "TEST_LIBRARIES=\"\${TEST_LIBRARIES}\"")
+message( STATUS "UNITKIT_LIBRARY=\"\${UNITKIT_LIBRARY}\"")
 
-target_link_libraries( EOAttributeRetainTest
-   ${TEST_LIBRARIES}
-   ${UNITKIT_LIBRARY}
+target_link_libraries( \${TESTNAME}
+   \${TEST_LIBRARIES}
+   \${UNITKIT_LIBRARY}
 )
 EOF
 ```
