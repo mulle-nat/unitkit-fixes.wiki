@@ -31,8 +31,7 @@ Look in the project README for how to write UnitKit tests.
 
 ## Use cmake to build test library
 
-Create a `CMakeLists.txt` file to compile your UnitKit tests into a shared library and edit `SOURCES`
-as well as `TESTNAME`:
+Create a `CMakeLists.txt` file to compile your UnitKit tests into a shared library and edit `SOURCES`:
 
 
 ```
