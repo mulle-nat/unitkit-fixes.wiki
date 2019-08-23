@@ -39,7 +39,7 @@ as well as `TESTNAME`:
 cat <<EOF > CMakeLists.txt
 cmake_minimum_required( VERSION 3.1)
 
-set( TESTNAME mytest)
+set( TESTNAME UnitKitTests)
 
 project( \${TESTNAME} C)
 
@@ -90,7 +90,7 @@ cat <<EOF > runner
 #! /bin/sh
 
 MULLE_UNAME="${MULLE_UNAME:-`uname -s | tr A-Z a-z`}"
-TESTNAME="mytest"
+TESTNAME="UnitKitTests"
 
 case "${MULLE_UNAME}" in
    linux)
