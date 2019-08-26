@@ -107,4 +107,31 @@ chmod 755 runner
 And that should be it, now you can run the test with `mulle-sde test`.
 
 
+## Debugging
+
+This is a little tricky, since you will have to actually debug the `ukrun` executable, which then loads the shared library containing the tests.
+
+Look in the runner and inspect the commandline for your operating system. Assuming Linux and being in `test/UnitKitTests` you say:
+
+```
+LD_PRELOAD="../../dependency/lib/libmulle-testallocator.so" ../../dependency/bin/ukrun "UnitKitTests.so"
+```
+or with the suggested debug options:
+
+```
+MULLE_TESTALLOCATOR=1 \
+MULLE_TESTALLOCATOR_TRACE=3 \
+MULLE_OBJC_DEBUG_ENABLED=YES \
+MULLE_OBJC_PEDANTIC_EXIT=YES \
+MULLE_OBJC_EPHEMERAL_SINGLETON=YES \
+MULLE_OBJC_TRACE_ENABLED=NO \
+MULLE_OBJC_TRACE_LOAD=NO \
+MULLE_OBJC_TRACE_METHOD_CALL=YES \
+MULLE_OBJC_TRACE_INSTANCE=YES \
+MULLE_OBJC_TRACE_UNIVERSE=NO \
+MULLE_OBJC_WARN_ENABLED=YES \
+LD_PRELOAD="../../dependency/lib/libmulle-testallocator.so" \
+../../dependency/bin/ukrun "UnitKitTests.so"
+```
+
 
