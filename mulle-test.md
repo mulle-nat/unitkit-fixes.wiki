@@ -116,7 +116,7 @@ Look in the runner and inspect the commandline for your operating system. Assumi
 ```
 LD_PRELOAD="../dependency/lib/libmulle-testallocator.so" \
 mulle-lldb ../dependency/bin/ukrun \
-(lldb) run UnitKitTests.so
+(lldb) run libUnitKitTests.so
 ```
 or with the suggested debug options:
 
@@ -134,7 +134,7 @@ MULLE_OBJC_TRACE_UNIVERSE=NO \
 MULLE_OBJC_WARN_ENABLED=YES \
 LD_PRELOAD="../dependency/lib/libmulle-testallocator.so" \
 ../dependency/bin/ukrun 
-(lldb) run UnitKitTests.so
+(lldb) run libUnitKitTests.so
 ```
 
 
