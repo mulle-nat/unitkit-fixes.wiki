@@ -23,9 +23,12 @@ mulle-sourcetree -N add \
 
 ## Create UnitKit tests
 
+The name of the directory containing is important. Name it `UnitKitTests` or edit the following files to 
+reflect the different name:
+
 ```
-mkdir 10_unikit_tests
-cd 10_unikit_tests
+mkdir UnitKitTests
+cd UnitKitTests
 ```
 Look in the project README for how to write UnitKit tests.
 
