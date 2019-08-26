@@ -114,7 +114,9 @@ This is a little tricky, since you will have to actually debug the `ukrun` execu
 Look in the runner and inspect the commandline for your operating system. Assuming Linux and being in `test/UnitKitTests` you say:
 
 ```
-LD_PRELOAD="../dependency/lib/libmulle-testallocator.so" ../dependency/bin/ukrun "UnitKitTests.so"
+LD_PRELOAD="../dependency/lib/libmulle-testallocator.so" \
+mulle-lldb ../dependency/bin/ukrun \
+(lldb) run UnitKitTests.so
 ```
 or with the suggested debug options:
 
@@ -131,7 +133,8 @@ MULLE_OBJC_TRACE_INSTANCE=YES \
 MULLE_OBJC_TRACE_UNIVERSE=NO \
 MULLE_OBJC_WARN_ENABLED=YES \
 LD_PRELOAD="../dependency/lib/libmulle-testallocator.so" \
-../dependency/bin/ukrun "UnitKitTests.so"
+../dependency/bin/ukrun 
+(lldb) run UnitKitTests.so
 ```
 
 
