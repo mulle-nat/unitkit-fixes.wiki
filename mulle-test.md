@@ -93,11 +93,11 @@ TESTNAME="UnitKitTests"
 
 case "\${MULLE_UNAME}" in
    linux)
-      LD_PRELOAD="\${DEPENDENCY_DIR}/lib/libmulle-testallocator.so" ukrun "UnitKitTests.so"
+      LD_PRELOAD="\${DEPENDENCY_DIR}/lib/libmulle-testallocator.so" ukrun "libUnitKitTests.so"
    ;;
 
    darwin)
-      DYLD_INSERT_LIBRARIES="\${DEPENDENCY_DIR}/lib/libmulle-testallocator.dylib" ukrun "UnitKitTests.dylib"
+      DYLD_INSERT_LIBRARIES="\${DEPENDENCY_DIR}/lib/libmulle-testallocator.dylib" ukrun "libUnitKitTests.dylib"
    ;;
 esac
 EOF
